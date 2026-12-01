@@ -3,7 +3,7 @@
 # Base images are pinned by digest; bump the tag and the digest together.
 ARG CARGO_CHEF_VERSION=0.1.78
 
-FROM rust:1.99-bookworm@sha256:9181b56c2a21ab1d5e73cffe04fc762426d30aa7fac3c91141dd033f49a7fc8b AS chef
+FROM rust:1.99-bookworm@sha256:e6f2cff35d0f309acf8433b4f05878ed77092602c5065cc81801177da0bb3a9c AS chef
 ARG CARGO_CHEF_VERSION
 WORKDIR /src
 COPY rust-toolchain.toml ./
@@ -17,7 +17,7 @@ RUN cargo chef prepare --recipe-path recipe.json
 # The bundle is platform-independent, so it is built natively. Trixie because the
 # prebuilt dx binary needs glibc >= 2.39. No cargo-chef here: dx builds with its own
 # injected profile, which a cooked cache would not match.
-FROM --platform=$BUILDPLATFORM rust:1.99-trixie@sha256:09027f873d45b8ecd1dc86f1fa13b7a62b875c961f017a0e331267b350430137 AS web
+FROM --platform=$BUILDPLATFORM rust:1.99-trixie@sha256:8a4e90c7946b74626488b1446f712c0fe0ed1a596cbd3d871684bc9c5433ae07 AS web
 WORKDIR /src
 COPY rust-toolchain.toml ./
 RUN rustup toolchain install && rustup target add wasm32-unknown-unknown
